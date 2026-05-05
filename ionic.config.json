@@ -1,0 +1,7 @@
+{
+  "name": "FlexyFuels",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
