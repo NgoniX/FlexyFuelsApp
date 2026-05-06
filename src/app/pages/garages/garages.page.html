@@ -1,0 +1,46 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Our Garages</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="loading" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading garages...</p>
+  </div>
+
+  <div *ngIf="!loading" class="garage-list ion-padding">
+    <ion-card *ngFor="let garage of dataService.garages()" class="garage-card animate-slide-up">
+      <img [src]="garage.photo ? env.baseUrl + garage.photo : 'https://placehold.co/600x300?text=Garage+Image'">
+      
+      <ion-card-header>
+        <ion-card-title>{{ garage.name }}</ion-card-title>
+        <div class="location">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ garage.location }}</span>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="contact-info">
+          <div class="info-item">
+            <ion-icon name="call-outline" color="primary"></ion-icon>
+            <span>{{ garage.phone }}</span>
+          </div>
+          <div class="info-item">
+            <ion-icon name="mail-outline" color="secondary"></ion-icon>
+            <span>{{ garage.email }}</span>
+          </div>
+        </div>
+        
+        <ion-button expand="block" fill="outline" class="contact-btn">
+          Get Directions
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

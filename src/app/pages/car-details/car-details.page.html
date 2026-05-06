@@ -1,0 +1,81 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/cars"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ car()?.name || 'Car Details' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="share-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="loading()" class="skeleton-view">
+    <ion-skeleton-text animated style="width: 100%; height: 300px;"></ion-skeleton-text>
+    <div class="ion-padding">
+      <ion-skeleton-text animated style="width: 70%; height: 30px;"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%; height: 20px;"></ion-skeleton-text>
+      <br>
+      <ion-skeleton-text animated style="width: 100%; height: 100px;"></ion-skeleton-text>
+    </div>
+  </div>
+
+  <div *ngIf="!loading() && car()" class="car-details animate-fade-in">
+    <!-- Main Image Section -->
+    <div class="image-gallery">
+      <div class="main-image">
+        <img [src]="activeImage() ? env.baseUrl + activeImage() : 'https://placehold.co/600x400?text=No+Image'">
+        <ion-badge color="warning" class="featured-tag" *ngIf="car().featured">
+          <ion-icon name="star"></ion-icon> Featured
+        </ion-badge>
+      </div>
+      
+      <!-- Thumbnail Gallery if there are multiple images -->
+      <div class="thumbnails ion-padding-horizontal" *ngIf="car().images?.length > 1">
+        <div class="thumb" *ngFor="let img of car().images" 
+             [class.active]="activeImage() === img.image_path"
+             (click)="setActiveImage(img)">
+          <img [src]="env.baseUrl + img.image_path">
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="info-container ion-padding">
+      <div class="header-info">
+        <h1>{{ car().name }}</h1>
+        <div class="price-box">
+          <div class="cash">
+            <span class="label">Cash Price</span>
+            <span class="value">£{{ car().cash_price | number:'1.2-2' }}</span>
+          </div>
+          <div class="monthly">
+            <span class="label">From</span>
+            <span class="value">£{{ car().monthly_price | number:'1.2-2' }}/mo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="description-section">
+        <h3>Vehicle Description</h3>
+        <div class="html-content" [innerHTML]="car().description"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions">
+        <ion-button expand="block" color="primary" class="main-btn">
+          <ion-icon name="chatbubble-outline" slot="start"></ion-icon>
+          Inquire Now
+        </ion-button>
+        <ion-button expand="block" fill="outline" color="primary" class="secondary-btn">
+          <ion-icon name="call-outline" slot="start"></ion-icon>
+          Call Seller
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

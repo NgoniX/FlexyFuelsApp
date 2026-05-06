@@ -1,2 +1,192 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/** Ionic CSS Variables **/
+:root {
+  /** primary **/
+  --ion-color-primary: #bc3330;
+  --ion-color-primary-rgb: 188, 51, 48;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #a52d2a;
+  --ion-color-primary-tint: #c34745;
+
+  /** secondary **/
+  --ion-color-secondary: #764ba2;
+  --ion-color-secondary-rgb: 118, 75, 162;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #68428f;
+  --ion-color-secondary-tint: #845dab;
+
+  /** tertiary **/
+  --ion-color-tertiary: #f093fb;
+  --ion-color-tertiary-rgb: 240, 147, 251;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0, 0, 0;
+  --ion-color-tertiary-shade: #d381dd;
+  --ion-color-tertiary-tint: #f29efb;
+
+  /** success **/
+  --ion-color-success: #2dd36f;
+  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #28ba62;
+  --ion-color-success-tint: #42d77d;
+
+  /** warning **/
+  --ion-color-warning: #ffc409;
+  --ion-color-warning-rgb: 255, 196, 9;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ad08;
+  --ion-color-warning-tint: #ffca22;
+
+  /** danger **/
+  --ion-color-danger: #eb445a;
+  --ion-color-danger-rgb: 235, 68, 90;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #cf3c4f;
+  --ion-color-danger-tint: #ed576b;
+
+  /** dark **/
+  --ion-color-dark: #2d3748;
+  --ion-color-dark-rgb: 45, 55, 72;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #28313f;
+  --ion-color-dark-tint: #424b5a;
+
+  /** medium **/
+  --ion-color-medium: #92949c;
+  --ion-color-medium-rgb: 146, 148, 156;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #808289;
+  --ion-color-medium-tint: #9d9fa6;
+
+  /** light **/
+  --ion-color-light: #f7fafc;
+  --ion-color-light-rgb: 247, 250, 252;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d9dcde;
+  --ion-color-light-tint: #f8fbfe;
+
+  --ion-background-color: #f7fafc;
+  --ion-text-color: #1a202c;
+
+  --ion-modal-background: #ffffff;
+  --ion-datetime-background: #ffffff;
+
+  /* Custom App Variables */
+  --flexy-card-background: rgba(255, 255, 255, 0.8);
+  --flexy-input-background: rgba(255, 255, 255, 0.9);
+  --flexy-input-text: #1a202c;
+  --flexy-input-placeholder: #718096;
+}
+
+/*
+ * Dark Palette
+ * ----------------------------------------------------------------------------
+ */
+
+body.ion-palette-dark {
+  --ion-color-primary: #bc3330;
+  --ion-color-primary-rgb: 188, 51, 48;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #a52d2a;
+  --ion-color-primary-tint: #c34745;
+
+  --ion-color-secondary: #764ba2;
+  --ion-color-secondary-rgb: 118, 75, 162;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #68428f;
+  --ion-color-secondary-tint: #845dab;
+
+  --ion-color-tertiary: #f093fb;
+  --ion-color-tertiary-rgb: 240, 147, 251;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0, 0, 0;
+  --ion-color-tertiary-shade: #d381dd;
+  --ion-color-tertiary-tint: #f29efb;
+
+  --ion-color-success: #00a884; /* WhatsApp Green */
+  --ion-color-success-rgb: 0, 168, 132;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #009474;
+  --ion-color-success-tint: #1ab191;
+
+  --ion-color-warning: #ffd039;
+  --ion-color-warning-rgb: 255, 208, 57;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0b732;
+  --ion-color-warning-tint: #ffd54d;
+
+  --ion-color-danger: #f15c6d;
+  --ion-color-danger-rgb: 241, 92, 109;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d45160;
+  --ion-color-danger-tint: #f26c7c;
+
+  --ion-color-dark: #e9edef;
+  --ion-color-dark-rgb: 233, 237, 239;
+  --ion-color-dark-contrast: #111b21;
+  --ion-color-dark-contrast-rgb: 17, 27, 33;
+  --ion-color-dark-shade: #cdcfd2;
+  --ion-color-dark-tint: #ebeef0;
+
+  --ion-color-medium: #8696a0;
+  --ion-color-medium-rgb: 134, 150, 160;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #76848d;
+  --ion-color-medium-tint: #92a1aa;
+
+  --ion-color-light: #202c33;
+  --ion-color-light-rgb: 32, 44, 51;
+  --ion-color-light-contrast: #ffffff;
+  --ion-color-light-contrast-rgb: 255, 255, 255;
+  --ion-color-light-shade: #1c272d;
+  --ion-color-light-tint: #364147;
+
+  --ion-background-color: #111b21;
+  --ion-background-color-rgb: 17, 27, 33;
+
+  --ion-text-color: #e9edef;
+  --ion-text-color-rgb: 233, 237, 239;
+
+  --ion-border-color: #222d34;
+
+  --ion-item-background: #111b21;
+  --ion-toolbar-background: #202c33;
+  --ion-tab-bar-background: #202c33;
+  --ion-card-background: #202c33;
+
+  --ion-modal-background: #111b21;
+  --ion-datetime-background: #111b21;
+  --ion-datetime-color: #e9edef;
+
+  /* Custom App Variables (Dark) */
+  --flexy-card-background: rgba(32, 44, 51, 0.8);
+  --flexy-input-background: rgba(38, 51, 59, 0.9);
+  --flexy-input-text: #ffffff;
+  --flexy-input-placeholder: #a0aec0;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.ion-palette-dark) {
+    /* If the user hasn't manually toggled, we can still follow system if we want,
+       but usually we want the class to control it. For now, let's just use the class. */
+  }
+}
+
+/* Custom Gradients */
+:root {
+  --flexy-gradient-1: linear-gradient(135deg, #bc3330 0%, #764ba2 100%);
+  --flexy-gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}

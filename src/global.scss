@@ -35,3 +35,91 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Custom Tab Bar Global Overrides */
+body.ion-palette-dark {
+    ion-tab-bar {
+        --background: #111b21 !important;
+        --border-color: rgba(255, 255, 255, 0.05);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        background: #111b21 !important;
+    }
+    
+    ion-tab-button {
+        --color: #8696a0 !important;
+        --color-selected: #ffffff !important;
+        background: transparent !important;
+        
+        &.tab-selected {
+            ion-icon, ion-label {
+                color: #ffffff !important;
+            }
+        }
+    }
+}
+
+/* Accessibility & Visibility Improvements */
+:root {
+    --ion-font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
+}
+
+/* Ensure inputs have high contrast */
+ion-input, ion-textarea, ion-select {
+    --color: var(--flexy-input-text) !important;
+    --placeholder-color: var(--flexy-input-placeholder) !important;
+    --placeholder-opacity: 0.8 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+}
+
+/* Floating labels contrast */
+ion-input .label-text-wrapper, 
+ion-textarea .label-text-wrapper {
+    color: var(--ion-color-medium) !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+/* Active floating labels */
+.input-has-focus .label-text-wrapper,
+.input-has-value .label-text-wrapper {
+    color: var(--ion-color-primary) !important;
+}
+
+/* General text readability */
+p, span, div {
+    &.text-medium {
+        color: var(--ion-color-medium);
+        font-weight: 500;
+    }
+    &.text-dark {
+        color: var(--ion-color-dark);
+        font-weight: 600;
+    }
+}
+
+/* Dark mode specific text visibility */
+body.ion-palette-dark {
+    --ion-text-color: #f1f3f4;
+    --ion-color-step-600: #e8eaed;
+}
+
+/* Ensure back buttons are always visible */
+ion-back-button {
+    --color: var(--ion-color-primary) !important;
+    color: var(--ion-color-primary) !important;
+}
+
+/* Specific text utilities */
+.text-bold {
+    font-weight: 700 !important;
+}
+
+.text-lg {
+    font-size: 1.1rem;
+}
+
+/* Global Tab Bar Safety */
+.custom-tab-bar {
+    padding-bottom: var(--ion-safe-area-bottom, env(safe-area-inset-bottom)) !important;
+}

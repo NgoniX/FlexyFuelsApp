@@ -1,3 +1,5 @@
 export const environment = {
-  production: true
+  production: true,
+  apiUrl: 'https://flexyfuels.com/api/',
+  baseUrl: 'https://flexyfuels.com/'
 };

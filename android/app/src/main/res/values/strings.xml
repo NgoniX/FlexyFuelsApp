@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Flexy Fuels</string>
+    <string name="title_activity_main">Flexy Fuels</string>
+    <string name="package_name">com.flexyfuelsff.app</string>
+    <string name="custom_url_scheme">com.flexyfuelsff.app</string>
+</resources>

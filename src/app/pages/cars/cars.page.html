@@ -1,0 +1,60 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Available Cars</ion-title>
+  </ion-toolbar>
+  <ion-toolbar class="search-toolbar">
+    <ion-searchbar placeholder="Search cars..." (ionInput)="handleSearch($event)"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="loading()" class="ion-padding">
+    <ion-card *ngFor="let i of [1,2,3]" class="car-card skeleton">
+      <ion-skeleton-text animated style="width: 100%; height: 200px; border-radius: 20px 20px 0 0;"></ion-skeleton-text>
+      <ion-card-header>
+        <ion-skeleton-text animated style="width: 60%; height: 20px;"></ion-skeleton-text>
+        <div class="price-tags">
+          <ion-skeleton-text animated style="width: 30%; height: 15px;"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 30%; height: 15px;"></ion-skeleton-text>
+        </div>
+      </ion-card-header>
+    </ion-card>
+  </div>
+
+  <div *ngIf="!loading()" class="car-list ion-padding">
+    <div *ngIf="filteredCars().length === 0" class="no-results">
+      <ion-icon name="car-outline"></ion-icon>
+      <p>No cars found matching your search.</p>
+    </div>
+
+    <ion-card *ngFor="let car of filteredCars()" class="car-card animate-slide-up">
+      <div class="image-container">
+        <img [src]="car.primary_image ? env.baseUrl + car.primary_image : 'https://placehold.co/600x400?text=No+Image'">
+        <ion-badge *ngIf="car.featured" color="warning" class="featured-badge">
+          <ion-icon name="star"></ion-icon> Featured
+        </ion-badge>
+      </div>
+      
+      <ion-card-header>
+        <ion-card-title>{{ car.name }}</ion-card-title>
+        <div class="price-tags">
+          <ion-badge color="primary">Cash: £{{ car.cash_price | number:'1.2-2' }}</ion-badge>
+          <ion-badge color="secondary">£{{ car.monthly_price | number:'1.2-2' }}/mo</ion-badge>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="description">{{ stripHtml(car.description) | slice:0:100 }}...</p>
+        <div class="footer">
+          <ion-button fill="solid" color="primary" class="view-btn" (click)="viewDetails(car)">
+            View Details
+            <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

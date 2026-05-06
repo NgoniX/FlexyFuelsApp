@@ -1,0 +1,93 @@
+.custom-tab-bar {
+    --background: var(--flexy-card-background);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    height: calc(70px + var(--ion-safe-area-bottom, env(safe-area-inset-bottom)));
+    padding-bottom: calc(var(--ion-safe-area-bottom, env(safe-area-inset-bottom)) + 10px) !important;
+
+    /* Dark Mode Specifics */
+    @at-root body.ion-palette-dark .custom-tab-bar {
+        --background: var(--flexy-card-background) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.4);
+
+        ion-tab-button {
+            --color: #8696a0;
+            --color-selected: var(--ion-color-primary);
+            
+            &.tab-selected {
+                ion-icon, ion-label {
+                    color: var(--ion-color-primary);
+                }
+                &::after {
+                    background: var(--ion-color-primary);
+                    box-shadow: 0 2px 10px rgba(var(--ion-color-primary-rgb), 0.4);
+                }
+            }
+        }
+    }
+    
+    position: relative;
+    width: 100%;
+    border-radius: 0;
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+
+    ion-tab-button {
+        --color: #8a8a8a;
+        --color-selected: var(--ion-color-primary);
+        background: transparent;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: visible;
+
+        ion-icon {
+            font-size: 1.4rem;
+            transition: all 0.3s;
+            margin-bottom: 4px;
+        }
+
+        ion-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+
+        &.tab-selected {
+            ion-icon {
+                transform: translateY(-4px);
+                color: var(--ion-color-primary);
+            }
+            ion-label {
+                color: var(--ion-color-primary);
+                transform: scale(1.1);
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 8px;
+                width: 6px;
+                height: 6px;
+                background: var(--ion-color-primary);
+                border-radius: 50%;
+                box-shadow: 0 2px 5px rgba(188, 51, 48, 0.4);
+                animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+        }
+    }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Ensure content doesn't get hidden behind the floating tab bar */
+:host {
+    display: block;
+    height: 100%;
+}

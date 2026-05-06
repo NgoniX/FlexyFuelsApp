@@ -1,0 +1,77 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mobile Mechanic</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="mechanic-header">
+    <div class="icon-circle">
+      <ion-icon name="build-outline"></ion-icon>
+    </div>
+    <h2>Request a Mechanic</h2>
+    <p>Professional vehicle service at your doorstep</p>
+  </div>
+
+  <div class="form-container ion-padding">
+    <ion-card class="glass-card">
+      <ion-card-content>
+        <div class="section-title">Personal Details</div>
+        <ion-item lines="none" class="custom-item">
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-input label="Full Name" labelPlacement="stacked" [(ngModel)]="requestData.full_name"></ion-input>
+        </ion-item>
+        <ion-item lines="none" class="custom-item">
+          <ion-icon name="location-outline" slot="start"></ion-icon>
+          <ion-input label="Your Location" labelPlacement="stacked" placeholder="Where are you?" [(ngModel)]="requestData.location"></ion-input>
+        </ion-item>
+
+        <div class="section-title">Vehicle Details</div>
+        <ion-item lines="none" class="custom-item">
+          <ion-icon name="car-outline" slot="start"></ion-icon>
+          <ion-input label="Vehicle Make" labelPlacement="stacked" placeholder="e.g. Toyota" [(ngModel)]="requestData.vehicle_make"></ion-input>
+        </ion-item>
+        <ion-item lines="none" class="custom-item">
+          <ion-icon name="car-outline" slot="start"></ion-icon>
+          <ion-input label="Vehicle Model" labelPlacement="stacked" placeholder="e.g. Corolla" [(ngModel)]="requestData.vehicle_model"></ion-input>
+        </ion-item>
+
+        <div class="section-title">Service Details</div>
+        <ion-item lines="none" class="custom-item">
+          <ion-icon name="build-outline" slot="start"></ion-icon>
+          <ion-input label="Service Type" labelPlacement="stacked" placeholder="e.g. Engine Check" [(ngModel)]="requestData.service_type"></ion-input>
+        </ion-item>
+        <ion-item lines="none" class="custom-item">
+          <ion-textarea label="Problem Description" labelPlacement="stacked" placeholder="Describe the issue..." [(ngModel)]="requestData.description" rows="3"></ion-textarea>
+        </ion-item>
+
+        <div class="section-title">Appointment</div>
+        <ion-item lines="none" class="custom-item">
+          <ion-icon name="time-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Date & Time</ion-label>
+          <ion-datetime-button datetime="datetime"></ion-datetime-button>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="datetime" [(ngModel)]="requestData.appointment_datetime"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </ion-item>
+
+        <ion-button expand="block" class="submit-btn" (click)="submitRequest()" [disabled]="loading()">
+          <span *ngIf="!loading()">Submit Request</span>
+          <ion-spinner *ngIf="loading()" name="crescent"></ion-spinner>
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-toast 
+    [isOpen]="showToast()" 
+    [message]="toastMessage()" 
+    [duration]="3000" 
+    (didDismiss)="showToast.set(false)">
+  </ion-toast>
+</ion-content>

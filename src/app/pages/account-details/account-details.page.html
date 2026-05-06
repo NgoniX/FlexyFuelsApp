@@ -1,0 +1,62 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Account Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="edit-container animate-fade-in">
+    <!-- Avatar Edit Section -->
+    <div class="avatar-section">
+      <div class="avatar-wrapper">
+        <ion-avatar>
+          <img [src]="previewUrl || 'assets/img/logo.png'">
+        </ion-avatar>
+        <label for="avatar-input" class="camera-btn">
+          <ion-icon name="camera-outline"></ion-icon>
+        </label>
+        <input type="file" id="avatar-input" (change)="onFileSelected($event)" accept="image/*" hidden>
+      </div>
+      <p class="hint">Tap the camera to change photo</p>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-container">
+      <div class="input-group">
+        <ion-item lines="none" class="custom-input">
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Full Name</ion-label>
+          <ion-input type="text" [(ngModel)]="userData.full_name" placeholder="Your full name"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="custom-input">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Email Address</ion-label>
+          <ion-input type="email" [(ngModel)]="userData.email" placeholder="Email address"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="custom-input">
+          <ion-icon name="call-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Phone Number</ion-label>
+          <ion-input type="tel" [(ngModel)]="userData.phone_number" placeholder="Contact number"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="custom-input">
+          <ion-icon name="car-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Vehicle Registration</ion-label>
+          <ion-input type="text" [(ngModel)]="userData.vehicle_reg" placeholder="ABC 1234"></ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" (click)="onSubmit()" class="save-btn">
+        Save Changes
+      </ion-button>
+    </div>
+  </div>
+
+  <ion-loading [isOpen]="loading()" message="Updating profile..."></ion-loading>
+  <ion-toast [isOpen]="showToast()" [message]="toastMessage()" [duration]="3000" [color]="toastColor()" (didDismiss)="showToast.set(false)"></ion-toast>
+</ion-content>

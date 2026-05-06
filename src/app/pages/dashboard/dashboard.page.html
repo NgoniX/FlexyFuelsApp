@@ -1,0 +1,71 @@
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refreshData($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="dashboard-header">
+    <div class="top-bar">
+      <div class="brand-logo">
+        <img src="assets/img/logo.png" alt="FlexyFuels">
+      </div>
+      <div class="theme-toggle">
+        <ion-icon name="sunny-outline" [color]="!themeService.darkMode() ? 'warning' : 'medium'"></ion-icon>
+        <ion-toggle [checked]="themeService.darkMode()" (ionChange)="themeService.toggleDarkMode()"></ion-toggle>
+        <ion-icon name="moon-outline" [color]="themeService.darkMode() ? 'primary' : 'medium'"></ion-icon>
+      </div>
+    </div>
+
+    <div class="user-info">
+      <div class="text">
+        <h2>Hello, {{ authService.currentUser()?.full_name?.split(' ')[0] || 'Member' }}!</h2>
+        <p>Your fuel overview</p>
+      </div>
+      <ion-avatar (click)="router.navigate(['/profile'])">
+        <img [src]="authService.getProfilePic(authService.currentUser()?.profile_pic)">
+      </ion-avatar>
+    </div>
+
+    <div class="balance-card">
+      <div class="balance-item">
+        <ion-icon name="water-outline" class="petrol"></ion-icon>
+        <span class="label">Petrol</span>
+        <span class="amount">{{ authService.currentUser()?.petrol_qty || 0 }}L</span>
+      </div>
+      <div class="divider"></div>
+      <div class="balance-item">
+        <ion-icon name="flash-outline" class="diesel"></ion-icon>
+        <span class="label">Diesel</span>
+        <span class="amount">{{ authService.currentUser()?.diesel_qty || 0 }}L</span>
+      </div>
+      <div class="divider"></div>
+      <div class="balance-item">
+        <ion-icon name="leaf-outline" class="lpg"></ion-icon>
+        <span class="label">Flexy LPG</span>
+        <span class="amount">{{ authService.currentUser()?.gas_qty || 0 }}L</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-container">
+    <div class="section-header">
+      <h3>Live Fuel Prices</h3>
+      <ion-badge color="danger" class="live-badge">LIVE</ion-badge>
+    </div>
+
+    <swiper-container slides-per-view="2.2" space-between="12" class="fuel-swiper">
+      <swiper-slide *ngFor="let fuel of dataService.fuelPrices()">
+        <div class="fuel-card" [ngClass]="fuel.fuel_type">
+          <div class="icon-wrap">
+            <ion-icon [name]="getFuelIcon(fuel.fuel_type)"></ion-icon>
+          </div>
+          <div class="price-info">
+            <span class="type">{{ fuel.fuel_type | uppercase }}</span>
+            <span class="price">£{{ fuel.price_per_litre | number:'1.2-2' }}</span>
+            <span class="unit">per litre</span>
+          </div>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+</ion-content>

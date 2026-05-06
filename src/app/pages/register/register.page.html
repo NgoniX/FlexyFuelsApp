@@ -1,0 +1,106 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar transparent>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="register-content">
+  <div class="background-decor">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+  </div>
+
+  <div class="register-container">
+    <div class="logo-wrapper animate-fade-in">
+      <img src="assets/img/logo.png" alt="FlexyFuels Logo">
+    </div>
+    <div class="welcome-text animate-slide-up">
+      <p>Create An Account</p>
+    </div>
+
+    <ion-card class="glass-card animate-slide-up-delayed">
+      <ion-card-content>
+        <div class="form-group">
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="person-outline" slot="start"></ion-icon>
+            <ion-input label="Full Name" labelPlacement="floating" [(ngModel)]="registerData.full_name"></ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="person-outline" slot="start"></ion-icon>
+            <ion-input label="Username" labelPlacement="floating" [(ngModel)]="registerData.username"></ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            <ion-input label="Email" labelPlacement="floating" type="email"
+              [(ngModel)]="registerData.email"></ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            <ion-input label="Password" type="password" labelPlacement="floating" [(ngModel)]="registerData.password">
+              <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            <ion-input label="Confirm Password" type="password" labelPlacement="floating"
+              [(ngModel)]="registerData.confirm_password">
+              <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="call-outline" slot="start"></ion-icon>
+            <ion-input label="Phone Number" labelPlacement="floating" type="tel"
+              [(ngModel)]="registerData.phone_number"></ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="car-outline" slot="start"></ion-icon>
+            <ion-input label="Vehicle Registration" labelPlacement="floating"
+              [(ngModel)]="registerData.vehicle_reg"></ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="custom-item">
+            <ion-icon name="bar-chart-outline" slot="start"></ion-icon>
+            <ion-select label="Monthly Fuel Consumption" labelPlacement="floating" placeholder="Select range"
+              [(ngModel)]="registerData.monthly_consumption">
+              <ion-select-option value="0-50">0 - 50 Litres</ion-select-option>
+              <ion-select-option value="51-200">51 - 200 Litres</ion-select-option>
+              <ion-select-option value="201-500">201 - 500 Litres</ion-select-option>
+              <ion-select-option value="501-1000">501 - 1000 Litres</ion-select-option>
+              <ion-select-option value="1000+">1000+ Litres</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <div class="upload-section">
+            <div class="upload-field" (click)="idInput.click()">
+              <ion-icon [name]="companyIdFile ? 'document-text-outline' : 'cloud-upload-outline'"></ion-icon>
+              <span>{{ companyIdFile ? companyIdFile.name : 'Upload Company ID (Required)' }}</span>
+              <input type="file" #idInput (change)="onFileSelect($event, 'id')" hidden accept="image/*,.pdf,.doc,.docx">
+            </div>
+
+            <div class="upload-field" (click)="picInput.click()">
+              <ion-icon [name]="profilePicFile ? 'image-outline' : 'camera-outline'"></ion-icon>
+              <span>{{ profilePicFile ? profilePicFile.name : 'Profile Picture (Optional)' }}</span>
+              <input type="file" #picInput (change)="onFileSelect($event, 'pic')" hidden accept="image/*">
+            </div>
+          </div>
+        </div>
+
+        <ion-button expand="block" class="submit-btn" (click)="register()" [disabled]="loading()">
+          <span *ngIf="!loading()">Sign Up</span>
+          <ion-spinner *ngIf="loading()" name="crescent"></ion-spinner>
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-toast [isOpen]="showToast()" [message]="toastMessage()" [duration]="3000" (didDismiss)="showToast.set(false)">
+  </ion-toast>
+</ion-content>
